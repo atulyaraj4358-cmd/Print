@@ -1,0 +1,184 @@
+:root{
+  --paper:#f2f2ea;
+  --ink:#000;
+  --yellow:#ffe600;
+  --red:#ff2a00;
+  --blue:#2a3cff;
+  --bw:4px;
+  --shadow:8px 8px 0 var(--ink);
+}
+
+*{box-sizing:border-box;border-radius:0}
+html,body{margin:0}
+
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Courier New",Courier,monospace;
+  font-size:16px;
+  line-height:1.45;
+  padding:16px 16px 40px;
+  max-width:720px;
+  margin:0 auto;
+}
+
+/* ---------- header ---------- */
+.top{
+  background:var(--yellow);
+  border:var(--bw) solid var(--ink);
+  box-shadow:var(--shadow);
+  padding:16px;
+  margin-bottom:28px;
+}
+h1{
+  font-family:Impact,"Arial Black",Haettenschweiler,sans-serif;
+  font-size:clamp(3rem,16vw,6.5rem);
+  line-height:.88;
+  letter-spacing:-.02em;
+  margin:0 0 12px;
+  text-transform:uppercase;
+}
+.tag{margin:0;font-weight:700;max-width:46ch}
+
+/* ---------- boxes ---------- */
+.box{
+  background:#fff;
+  border:var(--bw) solid var(--ink);
+  box-shadow:var(--shadow);
+  padding:16px;
+  margin-bottom:28px;
+}
+h2{
+  font-family:Impact,"Arial Black",sans-serif;
+  font-size:1.8rem;
+  letter-spacing:.02em;
+  margin:0 0 14px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  text-transform:uppercase;
+}
+.num{
+  background:var(--ink);
+  color:var(--yellow);
+  min-width:2.2rem;
+  height:2.2rem;
+  display:inline-grid;
+  place-items:center;
+  font-size:1.4rem;
+}
+.box.done h2 .num{background:var(--blue);color:#fff}
+
+label{display:block;font-weight:700;margin-bottom:6px}
+
+input[type=text]{
+  width:100%;
+  font:inherit;
+  font-weight:700;
+  padding:12px;
+  border:var(--bw) solid var(--ink);
+  background:var(--paper);
+  color:var(--ink);
+  margin-bottom:12px;
+}
+input[type=text]:focus{outline:none;background:var(--yellow)}
+
+/* ---------- buttons ---------- */
+.btn{
+  display:block;
+  width:100%;
+  font:inherit;
+  font-family:Impact,"Arial Black",sans-serif;
+  font-size:1.4rem;
+  letter-spacing:.04em;
+  padding:14px;
+  background:#fff;
+  color:var(--ink);
+  border:var(--bw) solid var(--ink);
+  box-shadow:6px 6px 0 var(--ink);
+  cursor:pointer;
+  text-transform:uppercase;
+}
+.btn:hover{background:var(--yellow)}
+.btn:active{transform:translate(6px,6px);box-shadow:0 0 0 var(--ink)}
+.btn:focus-visible,.drop:focus-visible{outline:var(--bw) solid var(--blue);outline-offset:4px}
+.btn.hot{background:var(--red);color:#fff;font-size:2rem;padding:20px}
+.btn.hot:hover{background:var(--ink)}
+.btn.ghost{margin-top:14px;font-size:1rem;padding:10px}
+.btn:disabled{background:#cfcfc6;color:#777;box-shadow:6px 6px 0 #777;border-color:#777;cursor:not-allowed}
+.btn:disabled:active{transform:none;box-shadow:6px 6px 0 #777}
+
+/* ---------- drop zone ---------- */
+.drop{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+  padding:34px 12px;
+  border:var(--bw) dashed var(--ink);
+  background:var(--paper);
+  cursor:pointer;
+  text-align:center;
+  margin:0;
+}
+.drop:hover,.drop.over{background:var(--yellow);border-style:solid}
+.drop .big{font-family:Impact,"Arial Black",sans-serif;font-size:2rem}
+.drop .small{font-size:.85rem}
+
+/* ---------- text bits ---------- */
+.note{margin:14px 0 0;font-size:.9rem}
+.status,.fileinfo{
+  display:inline-block;
+  margin:14px 0 0;
+  padding:4px 10px;
+  background:var(--ink);
+  color:#fff;
+  font-weight:700;
+  word-break:break-all;
+}
+.status.ok,.fileinfo.ok{background:var(--blue)}
+.error{margin:12px 0 0;font-weight:700;color:var(--red)}
+.error:empty{display:none}
+.count{font-size:1rem;background:var(--yellow);padding:2px 8px;border:3px solid var(--ink)}
+
+footer{text-align:center;font-size:.85rem;font-weight:700}
+
+/* ---------- preview ---------- */
+#preview{
+  background:#777;
+  border:var(--bw) solid var(--ink);
+  padding:12px;
+  max-height:60vh;
+  overflow:auto;
+}
+#preview .page{
+  background:#fff;
+  color:#000;
+  width:100%;
+  max-width:560px;
+  margin:0 auto 12px;
+  padding:12px;
+  border:3px solid var(--ink);
+}
+.page img,.page canvas{display:block;max-width:100%;height:auto;margin:0 auto}
+.page pre{white-space:pre-wrap;word-break:break-word;font-size:12px;margin:0}
+.page.doc{font:14px/1.5 Georgia,serif}
+.page.doc table{border-collapse:collapse}
+.page.doc td,.page.doc th{border:1px solid #666;padding:3px 6px}
+
+#sheet{display:none}
+
+/* ---------- print ---------- */
+@media print{
+  @page{size:A4;margin:10mm}
+  body{background:#fff;padding:0;max-width:none}
+  .top,main,footer{display:none !important}
+  #sheet{display:block}
+  #sheet .page{
+    border:0;margin:0;padding:0;
+    page-break-after:always;
+    break-after:page;
+  }
+  #sheet .page:last-child{page-break-after:auto;break-after:auto}
+  #sheet .page img,#sheet .page canvas{max-height:275mm;width:auto;max-width:100%}
+}

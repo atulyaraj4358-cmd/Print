@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRINT. NOW.</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <h1>PRINT.<br>NOW.</h1>
+  <p class="tag">Pick printer. Pick file. Press print. No accounts. No uploads to any server.</p>
+</header>
+
+<main>
+
+  <section class="box" id="step1">
+    <h2><span class="num">1</span> PRINTER</h2>
+    <label for="printerName">PRINTER NAME</label>
+    <input id="printerName" type="text" value="Canon PIXMA 3370" autocomplete="off" spellcheck="false">
+    <button id="saveBtn" class="btn">SAVE PRINTER</button>
+    <p class="note">Your printer must be on WiFi. Your phone or laptop must be on the same WiFi. You will choose the printer again in the print window (step 3). This is a browser rule.</p>
+    <p class="status" id="printerStatus">NOT SAVED</p>
+  </section>
+
+  <section class="box" id="step2">
+    <h2><span class="num">2</span> FILE</h2>
+    <label class="drop" id="drop" for="fileInput" tabindex="0">
+      <span class="big">CHOOSE FILE</span>
+      <span>or drop it here</span>
+      <span class="small">JPG / PNG / PDF / DOCX / TXT</span>
+    </label>
+    <input id="fileInput" type="file" accept="image/*,.pdf,.docx,.txt,.csv,text/plain" hidden>
+    <p class="fileinfo" id="fileInfo">NO FILE</p>
+    <p class="error" id="error" role="alert"></p>
+    <button id="clearBtn" class="btn ghost" hidden>REMOVE FILE</button>
+  </section>
+
+  <section class="box preview-box" id="previewBox" hidden>
+    <h2>PREVIEW <span class="count" id="pageCount"></span></h2>
+    <div id="preview"></div>
+  </section>
+
+  <section class="box" id="step3">
+    <h2><span class="num">3</span> PRINT</h2>
+    <button id="printBtn" class="btn hot" disabled>PRINT</button>
+    <p class="note">A print window opens. Select <b id="printerShow">your printer</b> in it, then press Print.</p>
+  </section>
+
+</main>
+
+<footer>
+  <p>Files stay on your device. Nothing is sent anywhere.</p>
+</footer>
+
+<div id="sheet" aria-hidden="true"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
